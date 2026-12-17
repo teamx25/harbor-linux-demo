@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbor · Host snapshot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c2029;color:#eff6f4;font:16px/1.5 system-ui,sans-serif}main{width:min(1060px,90%);margin:5vh auto}
+header,footer,.strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer,.strip{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.08em;color:#a3bec1}
+header{padding-bottom:24px;border-bottom:1px solid #36515b}b{font:700 22px system-ui;color:#8ee0c7;letter-spacing:-.04em}
+svg{vertical-align:middle;margin-right:9px}h1{font-size:clamp(40px,7vw,78px);line-height:1.15;letter-spacing:-.05em;margin:10px 0 38px;overflow-wrap:anywhere}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}article{min-width:0;border-radius:18px;background:#15323e;border:1px solid #304d59;padding:clamp(18px,3vw,34px);--accent:#87e6cb}
+.warn{--accent:#ffc376}h2{font-size:18px;margin:0 0 24px;font-weight:550}h2:before{content:'';display:inline-block;width:10px;height:10px;border-radius:100%;background:var(--accent);margin-right:12px}
+strong{font-size:clamp(56px,6vw,84px);line-height:1.1;letter-spacing:-.065em;font-weight:500}small{font-size:.45em;color:#abbdc1;margin-left:5px}
+.bar{height:14px;background:repeating-linear-gradient(90deg,transparent 0 6px,#15323e 6px 9px),linear-gradient(to right,var(--accent) var(--p),#355361 var(--p));margin:22px 0 15px}
+p{color:#bcd1d3;font-size:14px;margin:0;overflow-wrap:anywhere}.strip{margin-top:52px}.advice{padding:20px 0;margin:16px 0 40px;border-bottom:1px solid #36515b;color:#c0d7d9}.advice span{color:white;font-weight:650;margin-right:14px}
+@media(max-width:700px){section{grid-template-columns:1fr}.strip{margin-top:24px}h2{margin-bottom:8px}.bar{margin:10px 0}footer{font-size:10px}}
+</style>
+<main>
+<header><b><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 25l7-5 8 5 8-5 7 5M3 32l7-5 8 5 8-5 7 5M13 17l2-10h6l2 10M11 6h14M18 1v4"/></svg>Harbor</b><span>DEMO  /  SAMPLE DATA</span></header>
+<div class="strip">HOST SNAPSHOT <span>01 / SYSTEM</span></div><h1>atlas-01</h1>
+<section><article class="ok"><h2>CPU busy</h2><strong>24<small>%</small></strong><div class="bar" style="--p:24%"></div><p>1 second sample</p></article><article class="ok"><h2>Memory</h2><strong>63<small>%</small></strong><div class="bar" style="--p:63%"></div><p>5.9 GiB available</p></article><article class="warn"><h2>Storage</h2><strong>84<small>%</small></strong><div class="bar" style="--p:84%"></div><p>16.0 GiB free · /</p></article></section>
+<div class="advice"><span>Review Storage</span>Readings at 80% or above are flagged. Check a second sample before acting.</div>
+<p><button>Typical load</button> <button>Memory pressure</button> <button>Storage pressure</button></p>
+<style>button{color:#8ee0c7;background:#143540;border:1px solid #486670;border-radius:6px;padding:10px;margin:3px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#205468}a{color:#8ee0c7}</style>
+<script>
+const profiles=[[24,63,51,'5.9','49.0'],[56,91,63,'1.4','37.0'],[24,63,84,'5.9','16.0']];
+const buttons=document.querySelectorAll('button');
+buttons.forEach((button,i)=>button.onclick=()=>{
+const p=profiles[i];
+buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+document.querySelectorAll('article').forEach((card,j)=>{
+card.className=p[j]>=80?'warn':'ok';
+card.querySelector('strong').firstChild.data=p[j];
+card.querySelector('.bar').style.setProperty('--p',p[j]+'%');
+if(j)card.querySelector('p').textContent=j===1?p[3]+' GiB available':p[4]+' GiB free · /';
+});
+document.querySelector('.advice span').textContent=['Below 80%','Review Memory','Review Storage'][i];
+});
+buttons[2].click();
+</script><footer><span>HARBOR / 1.0</span><span><a href="https://halfaoui.gumroad.com/l/albsk">Full Linux toolkit ↗</a></span></footer>
+</main></html>
